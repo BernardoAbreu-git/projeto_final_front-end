@@ -26,6 +26,7 @@ O login usa JWT. O token fica salvo no navegador e vai junto em cada requisiçã
 - Axios
 - SweetAlert2
 
+
 ## Como rodar
 
 É preciso ter o Node.js instalado (20.19 ou mais recente) e o back-end rodando em `http://localhost:3000`.
