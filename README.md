@@ -1,16 +1,57 @@
-# React + Vite
+# SchoolSys (front-end)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface web de um sistema escolar, feita em React. Foi o projeto final do curso técnico em Desenvolvimento de Sistemas do SENAI Palhoça.
 
-Currently, two official plugins are available:
+O projeto foi feito em dupla: eu fiquei com o front-end e meu colega com o back-end, que está em [projeto_final_BackEnd](https://github.com/BIXPART/projeto_final_BackEnd).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## O que o sistema faz
 
-## React Compiler
+O usuário entra com nome e senha, e o menu muda conforme o cargo dele:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Cargo | Páginas no menu |
+| --- | --- |
+| Administrador | Dashboard, Usuários, Turmas, Matrículas, Notas e Perfil |
+| Professor | Dashboard, Minhas Turmas, Notas e Perfil |
+| Aluno | Dashboard, Notas e Perfil |
 
-## Expanding the ESLint configuration
+Administradores cadastram, editam e excluem usuários, turmas, matrículas e notas. Professores fazem o mesmo com turmas e notas. Alunos só consultam as notas. Todas as listagens têm campo de busca.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+O login usa JWT. O token fica salvo no navegador e vai junto em cada requisição. Se a API responder que ele não vale mais, o usuário volta para a tela de login.
+
+## Tecnologias
+
+- React 19 e Vite
+- React Router
+- Tailwind CSS
+- Axios
+- SweetAlert2
+
+## Como rodar
+
+É preciso ter o Node.js instalado (20.19 ou mais recente) e o back-end rodando em `http://localhost:3000`.
+
+```bash
+git clone https://github.com/BernardoAbreu-git/projeto_final_front-end.git
+cd projeto_final_front-end
+npm install
+npm run dev
+```
+
+Depois é só abrir o endereço que aparecer no terminal, normalmente `http://localhost:5173`.
+
+Se a API estiver em outro endereço, troque o `baseURL` em `src/services/Api.js`.
+
+## Pastas principais
+
+```
+src/
+  components/   botões, tabelas, modais, menu lateral
+  context/      dados do usuário logado
+  pages/        uma página para cada tela
+  routes/       rotas e bloqueio de quem não fez login
+  services/     comunicação com a API
+```
+
+## Licença
+
+MIT. Veja o arquivo [LICENSE](LICENSE).
